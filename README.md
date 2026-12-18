@@ -2,6 +2,9 @@
 
 OpenCode 2.4.x 与 DeepSeek Harness (DSH) 的上下文/杂活插件，针对 DeepSeek V4.1 Flash 长会话优化：用便宜模型筛掉大段工具输出、预测换窗时机、在质量拐点交接，而不是原地焚化。
 
+> **DeepSeek Harness（DSH）用户请优先使用独立版本 [`ds-saver-dsh`](https://github.com/T1113047/ds-saver-dsh)（npm：`ds-saver-dsh@1.0.0`）。**
+> 新版本在 DSH 侧提供 `ctx_console`、共享 Host ContextBroker、自动工具结果保存、记忆索引与记忆树、本地 BM25 RAG、词元面板和子 Agent 调用页；本仓库继续主要维护 OpenCode 端和旧 DSH 入口。
+
 ## 它做什么
 
 | 工具 | 作用 |
@@ -103,10 +106,12 @@ DS_SAVER_WORKSPACE=/path/to/your/workspace ./install.sh
 
 ### DeepSeek Harness (DSH)
 
+> 旧 DSH 入口：保留 `misc` / `tree` / `rag` / `handoff`，供已有用户兼容。新用户推荐使用 [`ds-saver-dsh`](https://github.com/T1113047/ds-saver-dsh)，安装命令为 `dsh plugin --profile <profile> add ds-saver-dsh@1.0.0`。
+
 已在 DSH `0.2.2-rc.5` 的**全新 headless profile** 上实测通过：官方 `dsh plugin add` 安装，`tree` / `rag` / `misc` / `handoff` 四个工具全部被模型实际调用成功。
 
 ```sh
-# npm 已发布
+# 旧 DSH 入口（兼容；新用户请使用 ds-saver-dsh）
 dsh plugin --profile <profile> add ds-saver
 
 # 本地目录（开发）
